@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEERAJ PAL | Precision Defined</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        :root {
+            --bg-color: #0D0D0D;
+            --text-color: #E0E0E0;
+            --accent-color: #0047FF;
+            /* Sharp Cobalt Blue */
+            --secondary-color: #B0B0B0;
+            /* Titanium Silver */
+            --card-bg: #1A1A1A;
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            letter-spacing: -0.05em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+        }
+
+        .nav-link {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 99;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            pointer-events: none;
+            /* Let clicks pass to canvas */
+        }
+
+        .hero-title {
+            font-size: 8vw;
+            line-height: 0.9;
+            margin-bottom: 16px;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+            position: relative;
+        }
+
+        .hero-title span {
+            display: block;
+            color: var(--text-color);
+            -webkit-text-stroke: 0;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-top: 24px;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 120px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+            padding-left: 24px;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        .section-title {
+            font-size: 3rem;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            margin-bottom: 64px;
+            padding-left: 48px;
+            position: relative;
+            opacity: 0.2;
+            transition: opacity 0.5s;
+        }
+
+        .timeline-item.active {
+            opacity: 1;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 8px;
+            width: 9px;
+            height: 9px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .role-date {
+            font-family: var(--font-mono);
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .role-title {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .role-desc {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* Industries Section */
+        .industries {
+            padding: 120px 24px;
+            position: relative;
+            background: #050505;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .industry-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .industry-card:hover .card-img {
+            opacity: 0.3;
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 32px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .card-title {
+            font-family: var(--font-mono);
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .industry-card:hover .card-desc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Interactive 3D Section */
+        .interactive-section {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            background: #050505;
+            display: flex;
+            align-items: center;
+        }
+
+        .interactive-info {
+            position: absolute;
+            left: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #interactive-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hotspot-info {
+            background: rgba(13, 13, 13, 0.8);
+            border: 1px solid var(--accent-color);
+            padding: 16px;
+            backdrop-filter: blur(10px);
+            margin-top: 16px;
+            display: none;
+        }
+
+        .hotspot-info.visible {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            padding: 64px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Shery/Magnet Enhancements */
+        .magnet-target {
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 15vw;
+            }
+
+            .timeline {
+                padding-left: 16px;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo magnet-target">NP.</div>
+        <ul class="nav-links">
+            <li class="nav-link magnet-target"><a href="#hero">Home</a></li>
+            <li class="nav-link magnet-target"><a href="#experience">Experience</a></li>
+            <li class="nav-link magnet-target"><a href="#industries">Industries</a></li>
+            <li class="nav-link magnet-target"><a href="#tech">Tech</a></li>
+            <li class="nav-link magnet-target"><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-toggle"><i class="ri-menu-3-line"></i></div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="nav-link"><a href="#hero" onclick="closeMenu()">Home</a></div>
+        <div class="nav-link"><a href="#experience" onclick="closeMenu()">Experience</a></div>
+        <div class="nav-link"><a href="#industries" onclick="closeMenu()">Industries</a></div>
+        <div class="nav-link"><a href="#tech" onclick="closeMenu()">Tech</a></div>
+        <div class="nav-link"><a href="#contact" onclick="closeMenu()">Contact</a></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                NEERAJ PAL<br>
+                <span>PRECISION DEFINED</span>
+            </h1>
+            <p class="hero-subtitle">Senior VMC Machinist & 2D Programmer</p>
+        </div>
+    </header>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="section-header">
+            <h2 class="section-title">Experience Log</h2>
+        </div>
+
+        <div class="timeline">
+            <!-- 1. Dies & Molds -->
+            <div class="timeline-item">
+                <span class="role-date mono">2018 - 2020</span>
+                <h3 class="role-title">Dies & Molds</h3>
+                <p class="role-desc">Started with high-precision mold making. Mastered complex geometries and surface
+                    finishing techniques for industrial tooling.</p>
+            </div>
+
+            <!-- 2. Medical -->
+            <div class="timeline-item">
+                <span class="role-date mono">2020 - 2021</span>
+                <h3 class="role-title">Medical Components</h3>
+                <p class="role-desc">Specialized machining for surgical instruments and implants. strict adherence to
+                    bio-compatible material standards and micro-tolerances.</p>
+            </div>
+
+            <!-- 3. Aerospace -->
+            <div class="timeline-item">
+                <span class="role-date mono">2021 - 2023</span>
+                <h3 class="role-title">Aerospace Components</h3>
+                <p class="role-desc">Zero-error manufacturing for aerospace turbines and structural parts. Worked with
+                    exotic alloys like Inconel and Titanium.</p>
+            </div>
+
+            <!-- 4. Fabrication (Current) -->
+            <div class="timeline-item">
+                <span class="role-date mono">2023 - PRESENT</span>
+                <h3 class="role-title">Fabrication & 2D Programming</h3>
+                <p class="role-desc">Currently focused on efficiency and optimization. developing advanced 2D
+                    programming logic to reduce cycle times and improve throughput.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries" id="industries">
+        <div class="section-header">
+            <h2 class="section-title">Industries Served</h2>
+        </div>
+        <div class="industries-grid">
+            <!-- Aerospace -->
+            <div class="industry-card">
+                <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=800&q=80"
+                    alt="Aerospace" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">AEROSPACE</h3>
+                    <p class="card-desc">Turbine blades, structural components, and high-heat alloys.</p>
+                </div>
+            </div>
+            <!-- Automotive -->
+            <div class="industry-card">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"
+                    alt="Automotive" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">AUTOMOTIVE</h3>
+                    <p class="card-desc">Engine components, transmission parts, and rapid prototyping.</p>
+                </div>
+            </div>
+            <!-- Medical -->
+            <div class="industry-card">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
+                    alt="Medical" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">MEDICAL</h3>
+                    <p class="card-desc">Surgical instruments, implants, and bio-compatible materials.</p>
+                </div>
+            </div>
+            <!-- Tool & Die -->
+            <div class="industry-card">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+                    alt="Tool & Die" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">TOOL & DIE</h3>
+                    <p class="card-desc">Injection molds, stamping dies, and precision fixtures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="interactive-section" id="tech">
+        <canvas id="interactive-canvas"></canvas>
+        <div class="interactive-info">
+            <h2 class="section-title">The Machine</h2>
+            <p class="mono" style="color: var(--secondary-color); margin-top: 16px;">
+                Hover over the components to reveal technical data.
+            </p>
+            <div id="hotspot-data" class="hotspot-info">
+                <h4 id="hs-title" class="mono" style="color: var(--accent-color)">SPINDLE MOTOR</h4>
+                <p id="hs-desc" style="font-size: 0.9rem; margin-top: 8px;">24,000 RPM high-torque motor optimized for
+                    rigid tapping and high-speed surfacing.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">READY TO COLLABORATE?</h2>
+        <a href="mailto:NEERAJPAL789772@GMAIL.COM" class="mono magnet-target"
+            style="border-bottom: 1px solid var(--accent-color);">NEERAJPAL789772@GMAIL.COM</a>
+    </footer>
+
+    <!-- Libraries -->
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Shery.js -->
+    <script type="text/javascript" src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
+
+    <!-- Lenis -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <!-- Main Logic -->
+    <script>
+        // 1. Initialize Lenis (Smooth Scroll)
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. Mobile Menu Logic
+        const toggleBtn = document.querySelector('.mobile-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const icon = toggleBtn.querySelector('i');
+        let isMenuOpen = false;
+
+        toggleBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('active');
+            if (isMenuOpen) {
+                icon.classList.replace('ri-menu-3-line', 'ri-close-line');
+            } else {
+                icon.classList.replace('ri-close-line', 'ri-menu-3-line');
+            }
+        });
+
+        function closeMenu() {
+            isMenuOpen = false;
+            mobileMenu.classList.remove('active');
+            icon.classList.replace('ri-close-line', 'ri-menu-3-line');
+        }
+
+        // 3. Three.js - Hero Section (Interactive Spindle)
+        const heroCanvas = document.querySelector('#hero-canvas');
+        const heroScene = new THREE.Scene();
+        const heroCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+
+        heroRenderer.setSize(window.innerWidth, window.innerHeight);
+        heroCamera.position.z = 5;
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        heroScene.add(ambientLight);
+        const directionalLight = new THREE.DirectionalLight(0x0047FF, 2);
+        directionalLight.position.set(5, 5, 5);
+        heroScene.add(directionalLight);
+        const rimLight = new THREE.DirectionalLight(0xffffff, 1);
+        rimLight.position.set(-5, 0, -5);
+        heroScene.add(rimLight);
+
+        // Procedural Object Group
+        const machineGroup = new THREE.Group();
+
+        // Main Cylinder (Body)
+        const bodyGeo = new THREE.CylinderGeometry(1, 1, 4, 32);
+        const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0x1a1a1a,
+            metalness: 0.9,
+            roughness: 0.2,
+        });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        machineGroup.add(body);
+
+        // Rings (Details)
+        for (let i = 0; i < 5; i++) {
+            const ringGeo = new THREE.TorusGeometry(1.1, 0.05, 16, 100);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x0047FF });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.rotation.x = Math.PI / 2;
+            ring.position.y = -1.5 + (i * 0.75);
+            machineGroup.add(ring);
+        }
+
+        // Wireframe Overlay
+        const wireGeo = new THREE.CylinderGeometry(1.01, 1.01, 4, 16);
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0x333333, wireframe: true, transparent: true, opacity: 0.3 });
+        const wire = new THREE.Mesh(wireGeo, wireMat);
+        machineGroup.add(wire);
+
+        heroScene.add(machineGroup);
+
+        // Mouse Interaction for Hero
+        const mouseHero = new THREE.Vector2();
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseHero.x = (event.clientX - windowHalfX) * 0.001;
+            mouseHero.y = (event.clientY - windowHalfY) * 0.001;
+        });
+
+        // Animation Loop Hero
+        function animateHero() {
+            requestAnimationFrame(animateHero);
+
+            // Mouse Interaction Logic
+            machineGroup.rotation.y += 0.005; // Constant rotation
+
+            // Additional mouse influence
+            machineGroup.rotation.x += (mouseHero.y - machineGroup.rotation.x) * 0.05;
+            machineGroup.rotation.y += (mouseHero.x - machineGroup.rotation.y) * 0.05;
+
+            heroRenderer.render(heroScene, heroCamera);
+        }
+        animateHero();
+
+        // 4. GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Timeline items
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach((item, index) => {
+            gsap.fromTo(item,
+                { opacity: 0, x: -50 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.8,
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 80%",
+                        end: "top 50%",
+                        scrub: 1
+                    }
+                }
+            );
+        });
+
+        // Industries Stagger
+        gsap.from(".industry-card", {
+            y: 100,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: ".industries-grid",
+                start: "top 80%",
+            }
+        });
+
+        // 5. Shery.js Effects
+        // Need to wait for DOM slightly
+        setTimeout(() => {
+            try {
+                Shery.mouseFollower({
+                    skew: true,
+                    ease: "cubic-bezier(0.23, 1, 0.320, 1)",
+                    duration: 1,
+                });
+
+                Shery.makeMagnet(".magnet-target", {
+                    ease: "cubic-bezier(0.23, 1, 0.320, 1)",
+                    duration: 1,
+                });
+            } catch (e) {
+                console.warn("Shery.js initialization failed - may need manual refresh or server environment");
+            }
+        }, 1000);
+
+
+        // 6. Interactive 3D Tech Section
+        const techCanvas = document.querySelector('#interactive-canvas');
+        const techScene = new THREE.Scene();
+        const techCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const techRenderer = new THREE.WebGLRenderer({ canvas: techCanvas, alpha: true, antialias: true });
+        techRenderer.setSize(window.innerWidth, window.innerHeight);
+        techCamera.position.z = 6;
+
+        // Tech Lights
+        const tAmbLight = new THREE.AmbientLight(0xffffff, 0.2);
+        techScene.add(tAmbLight);
+        const tDirLight = new THREE.DirectionalLight(0x0047FF, 3);
+        tDirLight.position.set(2, 2, 5);
+        techScene.add(tDirLight);
+
+        // Tech Object (CNC Bit / Tool Holder Representation)
+        const techGroup = new THREE.Group();
+
+        // Holder
+        const holderGeo = new THREE.ConeGeometry(1.5, 3, 32);
+        const holderMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.2, metalness: 1 });
+        const holder = new THREE.Mesh(holderGeo, holderMat);
+        holder.rotation.x = Math.PI;
+        holder.position.y = 1;
+        techGroup.add(holder);
+
+        // Drill Bit
+        const drillGeo = new THREE.CylinderGeometry(0.5, 0.1, 4, 16);
+        const drillMat = new THREE.MeshStandardMaterial({ color: 0xC0C0C0, roughness: 0.1, metalness: 1 });
+        const drill = new THREE.Mesh(drillGeo, drillMat);
+        drill.position.y = -2.5;
+        techGroup.add(drill);
+
+        // Interaction Hitspheres (Invisible raycast targets)
+        const hitSphere1 = new THREE.Mesh(new THREE.SphereGeometry(1.6, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+        hitSphere1.position.y = 1;
+        hitSphere1.userData = {
+            name: "HOLDER BT-40",
+            desc: "Precision balanced tool holder ensuring < 0.003mm runout at high speeds."
+        };
+        techGroup.add(hitSphere1);
+
+        const hitSphere2 = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+        hitSphere2.position.y = -2.5;
+        hitSphere2.userData = {
+            name: "SOLID CARBIDE DRILL",
+            desc: "Optimized flute geometry for effective chip evacuation in Titanium."
+        };
+        techGroup.add(hitSphere2);
+
+        techScene.add(techGroup);
+        techGroup.rotation.z = 0.5;
+
+        // Raycaster for interaction
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+
+        // Track mouse for both rotation and hover
+        window.addEventListener('mousemove', (event) => {
+            // Normalize mouse
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            // Rotate generated object based on mouse
+            gsap.to(techGroup.rotation, {
+                y: mouse.x * 0.5,
+                x: mouse.y * 0.5,
+                duration: 1
+            });
+        });
+
+        // Loop for Tech Section
+        function animateTech() {
+            requestAnimationFrame(animateTech);
+
+            // Raycasting
+            raycaster.setFromCamera(mouse, techCamera);
+            const intersects = raycaster.intersectObjects(techGroup.children);
+
+            const infoBox = document.getElementById('hotspot-data');
+            const title = document.getElementById('hs-title');
+            const desc = document.getElementById('hs-desc');
+
+            if (intersects.length > 0) {
+                const target = intersects[0].object;
+                if (target.userData.name) {
+                    infoBox.style.display = 'block';
+                    title.innerText = target.userData.name;
+                    desc.innerText = target.userData.desc;
+                    document.body.style.cursor = 'pointer';
+                }
+            } else {
+                infoBox.style.display = 'none';
+                document.body.style.cursor = 'default';
+            }
+
+            techRenderer.render(techScene, techCamera);
+        }
+        animateTech();
+
+        // Responsive Resizing
+        window.addEventListener('resize', () => {
+            // Hero
+            heroCamera.aspect = window.innerWidth / window.innerHeight;
+            heroCamera.updateProjectionMatrix();
+            heroRenderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Tech
+            techCamera.aspect = window.innerWidth / window.innerHeight;
+            techCamera.updateProjectionMatrix();
+            techRenderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+    </script>
+</body>
+
+</html>
